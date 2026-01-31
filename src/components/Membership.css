@@ -1,0 +1,152 @@
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  margin-bottom: 40px;
+}
+
+.plan-card {
+  background-color: white;
+  border-radius: var(--border-radius);
+  padding: 30px;
+  box-shadow: var(--box-shadow);
+  position: relative;
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+}
+
+.plan-card.highlighted {
+  transform: scale(1.05);
+  border: 2px solid var(--primary-color);
+}
+
+.plan-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+.plan-card.highlighted:hover {
+  transform: scale(1.05) translateY(-10px);
+}
+
+.plan-badge {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--primary-color);
+  color: white;
+  padding: 6px 15px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.plan-header {
+  text-align: center;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--light-gray);
+}
+
+.plan-header h3 {
+  font-size: 1.6rem;
+  color: var(--secondary-color);
+  margin-bottom: 15px;
+}
+
+.plan-price {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+}
+
+.currency {
+  font-size: 1.2rem;
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+.amount {
+  font-size: 3rem;
+  color: var(--dark-color);
+  font-weight: 700;
+  margin: 0 5px;
+}
+
+.period {
+  color: var(--gray-color);
+  font-size: 1rem;
+}
+
+.plan-features {
+  flex-grow: 1;
+  margin-bottom: 30px;
+}
+
+.plan-features ul {
+  list-style: none;
+}
+
+.plan-features li {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 15px;
+}
+
+.plan-features li i {
+  color: var(--primary-color);
+  margin-right: 10px;
+  margin-top: 3px;
+}
+
+.plan-features li span {
+  color: var(--gray-color);
+  line-height: 1.5;
+}
+
+.membership-note {
+  background-color: var(--light-gray);
+  padding: 20px;
+  border-radius: var(--border-radius);
+  text-align: center;
+}
+
+.membership-note p {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--dark-color);
+  font-weight: 500;
+}
+
+.membership-note i {
+  color: var(--primary-color);
+  margin-right: 10px;
+  font-size: 1.2rem;
+}
+
+@media (max-width: 992px) {
+  .plans-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .plan-card.highlighted {
+    transform: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .plans-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .plan-header h3 {
+    font-size: 1.4rem;
+  }
+  
+  .amount {
+    font-size: 2.5rem;
+  }
+}
